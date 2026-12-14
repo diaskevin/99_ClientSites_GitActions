@@ -81,5 +81,6 @@ DIFFRENCE IN YAML BETWEEN CHAPTER 02 & CH99:
     | Test reporting | No custom summary | Generates a detailed GitHub Actions summary from Surefire XML reports |
     | Permissions | Explicitly grants `contents: write` | Uses default token permissions |
     | Dependency graph | Updates Dependabot dependency data | Step is commented out |
-The Ch02 workflow is a focused CI check for one test
-The Ch99 workflow is a broader, manual Selenium test runner intended for client-site testing in headless Chrome
+POM same CH99 & Ch02 
+YAML Ch02 workflow is a focused CI check for one test
+YAML Ch99 workflow is a broader, manual Selenium test runner intended for client-site testing in headless Chrome
