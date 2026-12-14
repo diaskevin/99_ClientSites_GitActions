@@ -67,3 +67,19 @@ MANUAL TESTS (Disabled: requires human intervention)
         The actual search test (test_SearchDrill) is disabled.
         This is a cleaner example of handling a consent banner and browser switching.
         screenshot of the results page
+
+
+
+DIFFRENCE IN YAML BETWEEN CHAPTER 02 & CH99:
+`maven.yml` runs a narrow Java 11 build check; 
+`maven_Any.yml` runs the complete Selenium browser suite on Java 17.**
+    | Trigger | Push, pull request, or manual run | Manual run only |
+    | Java | JDK 11 with Temurin | JDK 17 with Temurin |
+    | Browser | Uses virtual display via `xvfb-run` | Installs stable Chrome |
+    | Maven command | `mvn -B -Dtest=JavaVersion_Test test` | `mvn test -Dheadless=true` |
+    | Test scope | Runs only `JavaVersion_Test` | Runs all discovered tests |
+    | Test reporting | No custom summary | Generates a detailed GitHub Actions summary from Surefire XML reports |
+    | Permissions | Explicitly grants `contents: write` | Uses default token permissions |
+    | Dependency graph | Updates Dependabot dependency data | Step is commented out |
+The Ch02 workflow is a focused CI check for one test
+The Ch99 workflow is a broader, manual Selenium test runner intended for client-site testing in headless Chrome
